@@ -339,6 +339,8 @@ function frame(t){
   var el=t-t0,r=Math.random();
   if(el>T_END+380){endGlitch();return}
   requestAnimationFrame(frame);
+  /* blackout: screen goes fully black for 100ms, starting 1s before it returns to normal (normal = T_END+380) */
+  if(el>=T_END-620&&el<T_END-520){cv.style.transform='';cv.style.filter='';vx.globalAlpha=1;vx.fillStyle='#000';vx.fillRect(0,0,W,H);nextT=0;return}
   var out=el>T_END,word=el>T_HOLE&&!out;
   if(t>=nextT){
   nextT=t+pick([0,0,16,16,16,33,33,50,50,83,120,r<.04?260:16]);
